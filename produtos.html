@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Produtos - AgroConecta</title>
+<link href="css/estilo.css" rel="stylesheet"/>
+<noscript><style>nav{display:flex!important}.menu-toggle{display:none!important}</style></noscript></head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header>
+<button aria-controls="menu-principal" aria-expanded="false" class="menu-toggle" type="button">☰ Menu</button><a class="logo" href="index.html">AgroConecta</a>
+<nav aria-label="Menu principal" id="menu-principal">
+<a href="index.html">Início</a>
+<a aria-current="page" href="produtos.html">Produtos</a>
+<a href="como-funciona.html">Como funciona</a>
+<a href="fale-conosco.html">Fale conosco</a>
+<a href="cadastro-produtor.html">Cadastro produtor</a>
+<a href="cadastro-comprador.html">Cadastro comprador</a>
+</nav>
+</header>
+<main id="conteudo" tabindex="-1">
+<h1>Produtos</h1>
+<p>Aqui estão alguns exemplos de produtos que poderiam ser anunciados no AgroConecta.</p>
+<div class="pesquisa-produtos">
+<label for="busca-produtos">Pesquisar produto:</label>
+<input aria-describedby="resultado-busca" id="busca-produtos" placeholder="Digite o nome de um produto ou produtor" type="search"/>
+<p aria-live="polite" class="texto-busca" id="resultado-busca" role="status">Exibindo 3 produtos.</p>
+</div>
+<div class="produtos" id="lista-produtos">
+<div class="caixa produto-item" data-pesquisa="tomate sitio boa terra"><img alt="Ilustração de tomate" class="foto-produto" src="img/tomate.svg"/><h3>Tomate</h3><p>Produtor: Sítio Boa Terra</p><p>Disponibilidade: 30 kg por semana</p></div>
+<div class="caixa produto-item" data-pesquisa="alface horta da familia"><img alt="Ilustração de alface" class="foto-produto" src="img/alface.svg"/><h3>Alface</h3><p>Produtora: Horta da Família</p><p>Disponibilidade: 100 unidades</p></div>
+<div class="caixa produto-item" data-pesquisa="banana chacara esperanca"><img alt="Ilustração de banana" class="foto-produto" src="img/banana.svg"/><h3>Banana</h3><p>Produtor: Chácara Esperança</p><p>Disponibilidade: 50 kg</p></div>
+</div>
+<p class="aviso-busca" hidden="" id="sem-produtos">Nenhum produto encontrado. Tente outra palavra.</p>
+<p><small>Os produtos e nomes são apenas exemplos para demonstrar o funcionamento do site.</small></p>
+</main>
+<footer>
+<p>AgroConecta - Projeto Contra a Fome</p>
+<p>ODS 2 - Fome Zero e Agricultura Sustentável</p>
+</footer>
+<script>
+const campoBusca = document.getElementById('busca-produtos');
+const itensProduto = Array.from(document.querySelectorAll('.produto-item'));
+const textoResultado = document.getElementById('resultado-busca');
+const avisoSemProdutos = document.getElementById('sem-produtos');
+
+campoBusca.addEventListener('input', () => {
+    const termo = campoBusca.value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    let exibidos = 0;
+
+    itensProduto.forEach((item) => {
+        const conteudo = item.dataset.pesquisa.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const corresponde = conteudo.includes(termo);
+        item.hidden = !corresponde;
+        if (corresponde) exibidos++;
+    });
+
+    textoResultado.textContent = `Exibindo ${exibidos} ${exibidos === 1 ? 'produto' : 'produtos'}.`;
+    avisoSemProdutos.hidden = exibidos !== 0;
+});
+</script>
+<script src="js/menu.js"></script></body>
+</html>
