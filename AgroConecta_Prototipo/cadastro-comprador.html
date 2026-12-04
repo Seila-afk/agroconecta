@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Cadastro de comprador - AgroConecta</title><link href="css/estilo.css" rel="stylesheet"/><noscript><style>nav{display:flex!important}.menu-toggle{display:none!important}</style></noscript></head><body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header>
+<button aria-controls="menu-principal" aria-expanded="false" class="menu-toggle" type="button">☰ Menu</button><a class="logo" href="index.html">AgroConecta</a>
+<nav aria-label="Menu principal" id="menu-principal">
+<a href="index.html">Início</a>
+<a href="produtos.html">Produtos</a>
+<a href="como-funciona.html">Como funciona</a>
+<a href="fale-conosco.html">Fale conosco</a>
+<a href="cadastro-produtor.html">Cadastro produtor</a>
+<a aria-current="page" href="cadastro-comprador.html">Cadastro comprador</a>
+</nav>
+</header>
+<main id="conteudo" tabindex="-1">
+<h1>Cadastro de comprador</h1><p>Preencha os campos abaixo. Todos são obrigatórios.</p>
+<p>Você é produtor? <a href="cadastro-produtor.html">Acesse o cadastro de produtor</a>.</p>
+<form class="formulario" id="cadastro"><p class="form-nota">Preencha os campos obrigatórios abaixo.</p>
+<label for="nome">Nome completo:</label><input autocomplete="name" id="nome" name="nome" pattern="[\p{L}]{2,}(?: +[\p{L}]{2,})+" placeholder="Ex.: Ana Souza" required="" title="Informe nome e sobrenome com pelo menos duas letras cada."/>
+<label for="email">E-mail:</label><input autocomplete="email" id="email" name="email" required="" type="email"/>
+<label for="telefone">Telefone com DDD:</label><input autocomplete="tel" id="telefone" name="telefone" placeholder="(61) 99999-9999" required="" type="tel"/>
+<label for="cidade">Cidade:</label><input autocomplete="address-level2" id="cidade" name="cidade" required=""/>
+<label for="estado">Estado (UF):</label><select id="estado" name="estado" required=""><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
+<label for="atividade">Tipo de comprador:</label><select id="atividade" name="atividade" required=""><option value="">Selecione</option><option>Consumidor</option><option>Restaurante</option><option>Mercado</option><option>Cooperativa</option><option>Outro</option></select>
+<button type="submit">Validar cadastro</button><p class="retorno-formulario" id="retorno" role="status"></p><p><small>Cadastro demonstrativo: os dados não são enviados nem armazenados.</small></p>
+</form><p><a href="index.html">Voltar ao início</a></p></main><footer>
+<p>AgroConecta - Projeto Contra a Fome</p>
+<p>ODS 2 - Fome Zero e Agricultura Sustentável</p>
+</footer>
+<script src="js/cadastro.js"></script><script src="js/menu.js"></script></body></html>

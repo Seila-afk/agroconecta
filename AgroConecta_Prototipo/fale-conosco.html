@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fale conosco - AgroConecta</title>
+<link href="css/estilo.css" rel="stylesheet"/>
+<noscript><style>nav{display:flex!important}.menu-toggle{display:none!important}</style></noscript></head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header>
+<button aria-controls="menu-principal" aria-expanded="false" class="menu-toggle" type="button">☰ Menu</button><a class="logo" href="index.html">AgroConecta</a>
+<nav aria-label="Menu principal" id="menu-principal">
+<a href="index.html">Início</a>
+<a href="produtos.html">Produtos</a>
+<a href="como-funciona.html">Como funciona</a>
+<a aria-current="page" href="fale-conosco.html">Fale conosco</a>
+<a href="cadastro-produtor.html">Cadastro produtor</a>
+<a href="cadastro-comprador.html">Cadastro comprador</a>
+</nav>
+</header>
+<main id="conteudo" tabindex="-1">
+<h1>Fale Conosco</h1>
+<p>Tem alguma dúvida ou deseja saber mais sobre o AgroConecta? Envie sua mensagem pelo formulário abaixo.</p>
+<form action="#" class="formulario" id="form-contato" method="get"><p class="form-nota">Preencha os campos obrigatórios abaixo.</p>
+<label for="nome">Nome completo:</label>
+<input autocomplete="name" id="nome" minlength="5" name="nome" pattern="[\p{L}]{2,}(?: +[\p{L}]{2,})+" placeholder="Ex.: Ana Souza" required="" title="Informe seu nome e sobrenome, com pelo menos duas letras em cada parte." type="text"/>
+<label for="email">E-mail:</label>
+<input autocomplete="email" id="email" name="email" placeholder="Digite seu e-mail" required="" type="email"/>
+<label for="tipo">Você é:</label>
+<select id="tipo" name="tipo" required="">
+<option value="">Escolha uma opção</option>
+<option value="produtor">Produtor</option>
+<option value="comprador">Comprador</option>
+<option value="outro">Outro</option>
+</select>
+<label for="mensagem">Descrição da mensagem:</label>
+<textarea id="mensagem" maxlength="500" name="mensagem" placeholder="Escreva sua mensagem (até 500 caracteres)" required=""></textarea>
+<p class="contador"><small><span id="total-caracteres">0</span>/500 caracteres</small></p>
+<button type="submit">Enviar mensagem</button>
+<p aria-live="polite" class="retorno-formulario" id="retorno-formulario" role="status"></p>
+<p><small>Este formulário faz a validação dos campos no navegador. Como o site é um protótipo, as mensagens ainda não são enviadas para um servidor.</small></p>
+</form>
+</main>
+<footer>
+<p>AgroConecta - Projeto Contra a Fome</p>
+<p>ODS 2 - Fome Zero e Agricultura Sustentável</p>
+</footer>
+<script>
+const formulario = document.getElementById('form-contato');
+const nome = document.getElementById('nome');
+const mensagem = document.getElementById('mensagem');
+const contador = document.getElementById('total-caracteres');
+const retorno = document.getElementById('retorno-formulario');
+
+function validarTextoObrigatorio(campo) {
+    if (campo.value.trim() === '') {
+        campo.setCustomValidity('Este campo não pode ficar em branco.');
+    } else {
+        campo.setCustomValidity('');
+    }
+}
+
+nome.addEventListener('input', () => {
+    validarTextoObrigatorio(nome);
+    retorno.textContent = '';
+});
+
+mensagem.addEventListener('input', () => {
+    validarTextoObrigatorio(mensagem);
+    contador.textContent = mensagem.value.length;
+    retorno.textContent = '';
+});
+
+formulario.addEventListener('submit', (evento) => {
+    validarTextoObrigatorio(nome);
+    validarTextoObrigatorio(mensagem);
+    if (!formulario.checkValidity()) {
+        evento.preventDefault();
+        formulario.reportValidity();
+        return;
+    }
+    evento.preventDefault();
+    retorno.textContent = 'Mensagem validada! No protótipo, ela não é enviada para um servidor.';
+    formulario.reset();
+    contador.textContent = '0';
+    nome.setCustomValidity('');
+    mensagem.setCustomValidity('');
+});
+</script>
+<script src="js/menu.js"></script></body>
+</html>
